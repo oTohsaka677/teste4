@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaijus - Criaturas Místicas</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0d2e 25%, #2d1b69 50%, #1a0d2e 75%, #0a0a0a 100%);
+            background-attachment: fixed;
+            color: #e8e3d8;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Efeito de partículas mágicas */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 80%, rgba(119, 198, 255, 0.3) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+            animation: mysticalGlow 8s ease-in-out infinite alternate;
+        }
+        
+        @keyframes mysticalGlow {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.7; }
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: #d4af37;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5), 0 0 40px rgba(212, 175, 55, 0.3);
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes titleGlow {
+            0% { text-shadow: 0 0 20px rgba(212, 175, 55, 0.5), 0 0 40px rgba(212, 175, 55, 0.3); }
+            100% { text-shadow: 0 0 30px rgba(212, 175, 55, 0.8), 0 0 60px rgba(212, 175, 55, 0.5); }
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: #b8a99a;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+        
+        .divider {
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            margin: 0 auto;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 30px;
+            align-items: start;
+            margin-top: 40px;
+        }
+        
+        .curiosities-section, .history-section, .image-section {
+            background: rgba(26, 13, 46, 0.8);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .curiosities-section::before, .history-section::before, .image-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(212, 175, 55, 0.05) 0%, transparent 100%);
+            pointer-events: none;
+        }
+        
+        h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: #d4af37;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+            position: relative;
+        }
+        
+        .history-section h2 {
+            font-size: 2.5rem;
+        }
+        
+        .curiosities-section h2 {
+            font-size: 1.8rem;
+        }
+        
+        .history-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+            color: #e8e3d8;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .curiosities-list {
+            list-style: none;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .curiosities-list li {
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative;
+            color: #e8e3d8;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .curiosities-list li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: #d4af37;
+            font-size: 1.2rem;
+            text-shadow: 0 0 5px rgba(212, 175, 55, 0.5);
+            animation: sparkle 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes sparkle {
+            0% { text-shadow: 0 0 5px rgba(212, 175, 55, 0.5); }
+            100% { text-shadow: 0 0 15px rgba(212, 175, 55, 0.8); }
+        }
+        
+        .image-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+        }
+        
+        .images-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        
+        .image-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .image-container:hover {
+            transform: translateY(-5px);
+        }
+        
+        .character-image {
+            max-width: 100%;
+            height: auto;
+            max-height: 150px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 3px solid rgba(212, 175, 55, 0.5);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .character-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+            border-color: rgba(212, 175, 55, 0.8);
+        }
+        
+        .image-caption {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: #b8a99a;
+            font-style: italic;
+            text-align: center;
+        }
+        
+        .main-caption {
+            font-size: 0.9rem;
+            color: #d4af37;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        /* Modal para visualização expandida */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            border: 3px solid rgba(212, 175, 55, 0.8);
+            animation: zoomIn 0.3s ease-in-out;
+        }
+        
+        @keyframes zoomIn {
+            from { transform: translate(-50%, -50%) scale(0.8); }
+            to { transform: translate(-50%, -50%) scale(1); }
+        }
+        
+        .close {
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            color: #d4af37;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+            z-index: 1001;
+            background: rgba(0, 0, 0, 0.8);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(212, 175, 55, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .close:hover {
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+            background: rgba(212, 175, 55, 0.3);
+            border-color: #d4af37;
+            transform: scale(1.1);
+        }
+        
+        .modal-caption {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #d4af37;
+            font-size: 1.2rem;
+            font-family: 'Cinzel', serif;
+            text-align: center;
+            background: rgba(26, 13, 46, 0.9);
+            padding: 15px 30px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(212, 175, 55, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+        
+        /* Responsividade */
+        @media (max-width: 1200px) {
+            .content-grid {
+                grid-template-columns: 1fr 1.5fr 1fr;
+                gap: 20px;
+            }
+            
+            h1 {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .images-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .container {
+                padding: 20px 15px;
+            }
+            
+            .curiosities-section, .history-section, .image-section {
+                padding: 20px;
+            }
+            
+            .modal-caption {
+                font-size: 1rem;
+                padding: 10px 20px;
+                bottom: -40px;
+            }
+        }
+        
+        /* Efeitos de hover para as seções */
+        .curiosities-section:hover, .history-section:hover, .image-section:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>KAIJUS</h1>
+            <p class="subtitle">Monstros Estranhos - As Criaturas Místicas do Oriente</p>
+            <div class="divider"></div>
+        </header>
+        
+        <div class="content-grid">
+            <section class="curiosities-section">
+                <h2>Curiosidades</h2>
+                <ul class="curiosities-list">
+                    <li>Kaijus costumam possuir partes consideradas animalescas e demoníacas, diz-se a lenda que é para que não se esqueçam que eles não são humanos e nem demônios</li>
+                    <li>Todos os Kaijus costumam ter algum sentido aprimorado, sendo isso uma força ou uma fraqueza extra</li>
+                    <li>Diz-se que Kaijus são uma das poucas criaturas capazes de chegar em um Nível de Ranking Dragão</li>
+                    <li>Kaijus podem ter uma aparência infantil mesmo tendo mais de 50 anos</li>
+                    <li>A maioria dos Kaijus conseguem entender a língua demoníaca</li>
+                    <li>Alguns Kaijus conseguem conversar com certos tipos de animais</li>
+                    <li>Diz-se que há pelo menos 50.000 Kaijus vivos pelo mundo</li>
+                </ul>
+            </section>
+            
+            <section class="history-section">
+                <h2>História</h2>
+                <div class="history-text">
+                    <p>Os primeiros "Kaijus" (Monstro Estranho) foram descobertos no Japão durante o Período Heian (794-1185). Naquela época, o nome dos Kaijus eram "Youkos" (Criança do Sol), o primeiro Youko descoberto foi o Imperador Seiwa (858-876), esse Imperador foi o responsável por conseguir levar o Japão naquela época para o sucesso, diz-se que ele havia a "Visão de uma Andorinha", reza a lenda que a visão de uma Andorinha sempre guiará a pequena ave para o sucesso.</p>
+                    
+                    <p>Os Youkos constituiam boa parte do exército Japonês, sendo venerados como criaturas enviadas por Deus devido aos seus dotes, isso se predominou até o Período Edo (1603-1867), aonde a força do próprio Oriente já havia se dividido durante o Governo Daikakuji (1336-1392) e o Governo Jimyōin (1338-1392).</p>
+                    
+                    <p>Os Youkos haviam se dividido, contudo o preconceito já havia se estabelecido pelo medo deles serem normalmente mais fortes que a maioria dos homens adultos treinados. Suas artes marciais e espirituais foram dada como demoníacas e proibidas, os Youkos passaram de importantes para o alto escalão para plebeus que eram destratados, então o nome "Kaiju" havia se estabelecido em meio ao preconceito.</p>
+                    
+                    <p>Mesmo assim, os agora: Kaiju, foram de grande importância para a ajuda no exército Japonês e Coreano durante o período da Primeira Guerra Mundial (1914-1918), após a Primeira Guerra Mundial, devido as imensas perdas, alguns decidem se isolar e abandonar completamente o Oriente, outros decidem seguir suas vidas, contudo, diz-se que a maior concentração de Kaiju que há, são as cidades de Hiroshima e Nagasaki.</p>
+                </div>
+            </section>
+            
+            <section class="image-section">
+                <div class="images-grid">
+                    <div class="image-container" onclick="openModal('modal1')">
+                        <img src="images/Nel.png" alt="Kaiju com características felinas" class="character-image">
+                        <p class="image-caption"></p>
+                    </div>
+                    <div class="image-container" onclick="openModal('modal2')">
+                        <img src="images/YoukoTama.png" alt="Youko tradicional" class="character-image">
+                        <p class="image-caption"></p>
+                    </div>
+                    <div class="image-container" onclick="openModal('modal3')">
+                        <img src="images/Grimm.png" alt="Kaiju com traços demoníacos" class="character-image">
+                        <p class="image-caption"></p>
+                    </div>
+                    <div class="image-container" onclick="openModal('modal4')">
+                        <img src="images/Rin.png" alt="Kaiju jovem com chamas" class="character-image">
+                        <p class="image-caption"></p>
+                    </div>
+                </div>
+                <p class="main-caption">Exemplos de aparências diversas dos Kaijus</p>
+            </section>
+        </div>
+    </div>
+    
+    <!-- Modais para visualização expandida -->
+    <div id="modal1" class="modal" onclick="closeModal('modal1')">
+        <span class="close" onclick="closeModal('modal1')">&times;</span>
+        <img class="modal-content" src="images/Nel.png" alt="Kaiju com características felinas">
+        <div class="modal-caption"></div>
+    </div>
+    
+    <div id="modal2" class="modal" onclick="closeModal('modal2')">
+        <span class="close" onclick="closeModal('modal2')">&times;</span>
+        <img class="modal-content" src="images/YoukoTama.png" alt="Youko tradicional">
+        <div class="modal-caption"></div>
+    </div>
+    
+    <div id="modal3" class="modal" onclick="closeModal('modal3')" >
+        <span class="close" onclick="closeModal('modal3')">&times;</span>
+        <img class="modal-content" src="images/Grimm.png" alt="Kaiju com traços demoníacos">
+        <div class="modal-caption"></div>
+    </div>
+    
+    <div id="modal4" class="modal" onclick="closeModal('modal4')">
+        <span class="close" onclick="closeModal('modal4')">&times;</span>
+        <img class="modal-content" src="images/Rin.png" alt="Kaiju jovem com chamas">
+        <div class="modal-caption"></div>
+    </div>
+
+    <script>
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            
+            // Animação suave
+            setTimeout(() => {
+                document.getElementById(modalId).style.opacity = '1';
+            }, 10);
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Fechar modal com tecla ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const modals = document.querySelectorAll('.modal');
+                modals.forEach(modal => {
+                    if (modal.style.display === 'block') {
+                        modal.style.display = 'none';
+                    }
+                });
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Impedir que o clique na imagem feche o modal
+        document.querySelectorAll('.modal-content').forEach(img => {
+            img.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+        });
+        
+        // Adicionar cursor pointer nas imagens
+        document.querySelectorAll('.character-image').forEach(img => {
+            img.style.cursor = 'pointer';
+        });
+    </script>
+</body>
+</html>
